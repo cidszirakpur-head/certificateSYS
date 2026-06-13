@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Download Certificate — CIDS SCR</title>
+  <link rel="stylesheet" href="/css/dashboard.css"/>
+  <link rel="stylesheet" href="/css/certificate.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <div class="sidebar-brand">
+        <div class="brand-logo">SCR</div>
+        <span class="brand-sub">Portal</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="/students" class="nav-btn">
+        <span class="nav-icon">👥</span><span>Complete Students</span>
+      </a>
+      <a href="/students/add" class="nav-btn">
+        <span class="nav-icon">➕</span><span>Add Complete</span>
+      </a>
+      <a href="/certificate" class="nav-btn active">
+        <span class="nav-icon">📥</span><span>Download Certificate</span>
+      </a>
+      <a href="#" class="nav-btn">
+        <span class="nav-icon">✅</span><span>Verification</span>
+      </a>
+      <a href="#" class="nav-btn">
+        <span class="nav-icon">✏️</span><span>Edit Branch</span>
+      </a>
+    </nav>
+    <div class="sidebar-bottom">
+      <a href="/logout" class="btn-logout">
+        <span class="nav-icon">🔒</span><span>LOGOUT</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main-content">
+    <header class="top-bar">
+      <div class="topbar-left">
+        <button class="hamburger" onclick="toggleSidebar()">☰</button>
+        <h2 class="page-title">Download Certificate</h2>
+      </div>
+      <div class="topbar-right">
+        <div class="user-pill">
+          <span class="user-dot"></span>
+          <span><%= branch.branch_name %></span>
+        </div>
+      </div>
+    </header>
+
+    <div class="page-body">
+
+      <!-- Search Card -->
+      <div class="cert-search-card">
+        <div class="csc-icon">📋</div>
+        <h3>Fetch Student Record</h3>
+        <p>Enter the Certificate ID to retrieve student details and generate PDF documents.</p>
+
+        <% if (error) { %>
+          <div class="cert-alert alert-error">⚠ <%= error %></div>
+        <% } %>
+
+        <form action="/certificate/search" method="POST" class="cert-search-form">
+          <div class="cert-input-wrap">
+            <label>Certificate ID</label>
+            <input
+              type="text"
+              name="cert_id"
+              value="<%= certId %>"
+              placeholder="e.g. CIDS-2026-0005"
+              autocomplete="off"
+              autocapitalize="characters"
+              spellcheck="false"
+              required
+            />
+          </div>
+          <div class="cert-search-btns">
+            <button type="submit" class="btn-get-cert">🔍 Search Record</button>
+            <a href="/dashboard" class="btn-cert-back">← Dashboard</a>
+          </div>
+        </form>
+      </div>
+
+      <!-- Result Section -->
+      <% if (typeof student !== 'undefined' && student) { %>
+        <div class="cert-result-card" id="resultCard">
+
+          <div class="result-header">
+            <div class="result-badge">✅ Record Found</div>
+            <span class="result-ids">
+              <span class="rid form-id"><%= student.form_id %></span>
+              <span class="rid cert-id"><%= student.certificate_id %></span>
+            </span>
+          </div>
+
+          <div class="student-preview-grid">
+            <div class="spv-item">
+              <span class="spv-label">Student Name</span>
+              <span class="spv-val"><%= student.student_name %></span>
+            </div>
+            <div class="spv-item">
+              <span class="spv-label">Course</span>
+              <span class="spv-val"><%= student.course_name %></span>
+            </div>
+            <div class="spv-item">
+              <span class="spv-label">Father Name</span>
+              <span class="spv-val"><%= student.phone %></span>
+            </div>
+            <div class="spv-item">
+              <span class="spv-label">Gender</span>
+              <span class="spv-val"><%= student.gender %></span>
+            </div>
+            <div class="spv-item">
+              <span class="spv-label">Training Mode</span>
+              <span class="spv-val"><%= student.training_mode || '—' %></span>
+            </div>
+            <div class="spv-item">
+              <span class="spv-label">Issue Date</span>
+              <span class="spv-val">
+                <%= new Date(student.issue_date).toLocaleDateString('en-IN',{day:'2-digit',month:'long',year:'numeric'}) %>
+              </span>
+            </div>
+            <div class="spv-item">
+              <span class="spv-label">Percentage</span>
+              <span class="spv-val pct-highlight"><%= student.percentage %>%</span>
+            </div>
+            <div class="spv-item">
+              <span class="spv-label">Grade</span>
+              <span class="spv-val grade-highlight"><%= student.grade %></span>
+            </div>
+          </div>
+
+          <!-- Download Buttons -->
+          <div class="download-actions">
+            <a href="/certificate/download/<%= student.certificate_id %>"
+               class="btn-dl btn-dl-cert" target="_blank">
+              <span class="dl-icon">🏆</span>
+              <div class="dl-text">
+                <span class="dl-title">GET CERTIFICATE</span>
+                <span class="dl-sub">Download as PDF</span>
+              </div>
+            </a>
+            <a href="/certificate/reportcard/<%= student.certificate_id %>"
+               class="btn-dl btn-dl-report" target="_blank">
+              <span class="dl-icon">📊</span>
+              <div class="dl-text">
+                <span class="dl-title">GET REPORT CARD</span>
+                <span class="dl-sub">Download as PDF</span>
+              </div>
+            </a>
+          </div>
+
+        </div>
+      <% } %>
+
+    </div>
+  </main>
+
+  <script>
+    function toggleSidebar() {
+      document.querySelector('.sidebar').classList.toggle('open');
+    }
+    // Auto-uppercase certificate ID input
+    const certInput = document.querySelector('input[name="cert_id"]');
+    if (certInput) {
+      certInput.addEventListener('input', function() {
+        const pos = this.selectionStart;
+        this.value = this.value.toUpperCase();
+        this.setSelectionRange(pos, pos);
+      });
+    }
+    // Scroll to result if found
+    const resultCard = document.getElementById('resultCard');
+    if (resultCard) {
+      setTimeout(() => resultCard.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+    }
+  </script>
+</body>
+</html>

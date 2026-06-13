@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SCR Dashboard — CIDS</title>
+  <link rel="stylesheet" href="/css/dashboard.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <div class="sidebar-brand">
+        <div class="brand-logo">SCR</div>
+        <span class="brand-sub">Portal</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="/students" class="nav-btn">
+        <span class="nav-icon">👥</span>
+        <span>Complete Students</span>
+      </a>
+      <a href="/students/add" class="nav-btn">
+        <span class="nav-icon">➕</span>
+        <span>Add Complete</span>
+      </a>
+      <a href="/certificate" class="nav-btn">
+        <span class="nav-icon">📥</span>
+        <span>Download Certificate</span>
+      </a>
+      <a href="/verify" class="nav-btn">
+        <span class="nav-icon">✅</span>
+        <span>Verification</span>
+      </a>
+      <a href="/branch/edit" class="nav-btn">
+        <span class="nav-icon">✏️</span>
+        <span>Edit Branch</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <a href="/logout" class="btn-logout">
+        <span class="nav-icon">🔒</span>
+        <span>LOGOUT</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main-content">
+
+    <header class="top-bar">
+      <div class="topbar-left">
+        <button class="hamburger" onclick="toggleSidebar()">☰</button>
+        <h2 class="page-title" id="pageTitle">Dashboard</h2>
+      </div>
+      <div class="topbar-right">
+        <div class="user-pill">
+          <span class="user-dot"></span>
+          <span><%= branch.branch_name %></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Default Dashboard View -->
+    <div class="dashboard-home" id="dashboard-home">
+
+      <div class="hero-section">
+        <div class="institute-logo-big">
+          <img src="/images/logo.png" alt="CIDS Logo">
+          <!-- <div class="logo-ring-big">
+            <span>C</span><span>I</span><span>D</span><span>S</span>
+          </div> -->
+        </div>
+        <h1 class="institute-heading">CHANDIGARH INSTITUTE<br><em>OF DIGITAL SKILL</em></h1>
+        <p class="institute-tagline">Student Certification Report System</p>
+      </div>
+
+      <div class="branch-card-grid">
+        <div class="info-card">
+          <div class="info-card-icon">🏢</div>
+          <div class="info-card-body">
+            <span class="info-card-label">Branch</span>
+            <span class="info-card-value"><%= branch.branch_name %></span>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-icon">👤</div>
+          <div class="info-card-body">
+            <span class="info-card-label">Director</span>
+            <span class="info-card-value"><%= branch.director_name %></span>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-icon">📞</div>
+          <div class="info-card-body">
+            <span class="info-card-label">Phone</span>
+            <span class="info-card-value"><%= branch.phone %></span>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-icon">✉️</div>
+          <div class="info-card-body">
+            <span class="info-card-label">Email</span>
+            <span class="info-card-value"><%= branch.email %></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="quick-stats">
+        <div class="stat-chip">
+          <span class="stat-num"><%= stats.total %></span>
+          <span class="stat-label">Total Students</span>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-num" style="color:#4ade80"><%= stats.passed %></span>
+          <span class="stat-label">Passed</span>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-num" style="color:#f87171"><%= stats.failed %></span>
+          <span class="stat-label">Failed</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Section Panels -->
+    <div class="section-panel hidden" id="complete-students">
+      <div class="panel-header"><h3>Complete Students</h3></div>
+      <div class="panel-body coming-soon">
+        <span class="cs-icon">👥</span>
+        <p>Student records will appear here.</p>
+        <small>Feature coming soon.</small>
+      </div>
+    </div>
+
+    <div class="section-panel hidden" id="add-complete">
+      <div class="panel-header"><h3>Add Complete Student</h3></div>
+      <div class="panel-body coming-soon">
+        <span class="cs-icon">➕</span>
+        <p>Add completed student records.</p>
+        <small>Feature coming soon.</small>
+      </div>
+    </div>
+
+    <div class="section-panel hidden" id="download-cert">
+      <div class="panel-header"><h3>Download Certificate</h3></div>
+      <div class="panel-body coming-soon">
+        <span class="cs-icon">📥</span>
+        <p>Download student certificates here.</p>
+        <small>Feature coming soon.</small>
+      </div>
+    </div>
+
+    <div class="section-panel hidden" id="verification">
+      <div class="panel-header"><h3>Certificate Verification</h3></div>
+      <div class="panel-body coming-soon">
+        <span class="cs-icon">✅</span>
+        <p>Verify student certificates.</p>
+        <small>Feature coming soon.</small>
+      </div>
+    </div>
+
+    <div class="section-panel hidden" id="edit-branch">
+      <div class="panel-header"><h3>Edit Branch Details</h3></div>
+      <div class="panel-body coming-soon">
+        <span class="cs-icon">✏️</span>
+        <p>Edit your branch information.</p>
+        <small>Feature coming soon.</small>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    function setActive(btn, sectionId) {
+      // Update buttons
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      // Hide home
+      document.getElementById('dashboard-home').classList.add('hidden');
+
+      // Hide all panels
+      document.querySelectorAll('.section-panel').forEach(p => p.classList.add('hidden'));
+
+      // Show selected
+      document.getElementById(sectionId).classList.remove('hidden');
+
+      // Update page title
+      document.getElementById('pageTitle').textContent = btn.querySelector('span:last-child').textContent;
+    }
+
+    function toggleSidebar() {
+      document.querySelector('.sidebar').classList.toggle('open');
+    }
+  </script>
+</body>
+</html>

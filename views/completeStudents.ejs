@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Complete Students — CIDS SCR</title>
+  <link rel="stylesheet" href="/css/dashboard.css"/>
+  <link rel="stylesheet" href="/css/students.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <div class="sidebar-brand">
+        <div class="brand-logo">SCR</div>
+        <span class="brand-sub">Portal</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="/students" class="nav-btn active">
+        <span class="nav-icon">👥</span><span>Complete Students</span>
+      </a>
+      <a href="/students/add" class="nav-btn">
+        <span class="nav-icon">➕</span><span>Add Complete</span>
+      </a>
+      <a href="/certificate" class="nav-btn">
+        <span class="nav-icon">📥</span><span>Download Certificate</span>
+      </a>
+      <a href="#" class="nav-btn">
+        <span class="nav-icon">✅</span><span>Verification</span>
+      </a>
+      <a href="#" class="nav-btn">
+        <span class="nav-icon">✏️</span><span>Edit Branch</span>
+      </a>
+    </nav>
+    <div class="sidebar-bottom">
+      <a href="/logout" class="btn-logout">
+        <span class="nav-icon">🔒</span><span>LOGOUT</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main-content">
+
+    <header class="top-bar">
+      <div class="topbar-left">
+        <button class="hamburger" onclick="toggleSidebar()">☰</button>
+        <h2 class="page-title">Complete Students</h2>
+      </div>
+      <div class="topbar-right">
+        <div class="user-pill">
+          <span class="user-dot"></span>
+          <span><%= branch.branch_name %></span>
+        </div>
+      </div>
+    </header>
+
+    <div class="page-body">
+
+      <!-- Action bar -->
+      <div class="action-bar">
+        <!-- Search -->
+        <form method="GET" action="/students" class="search-form">
+          <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input
+              type="text"
+              name="search"
+              class="search-input"
+              placeholder="Search by name, Form ID, Cert ID, course, phone…"
+              value="<%= search %>"
+              autocomplete="off"
+            />
+            <% if (search) { %>
+              <a href="/students" class="clear-search" title="Clear search">✕</a>
+            <% } %>
+          </div>
+          <button type="submit" class="btn-search">Search</button>
+        </form>
+
+        <div class="action-right">
+          <a href="/dashboard" class="btn-back">← Dashboard</a>
+          <a href="/students/add" class="btn-add">➕ Add Student</a>
+        </div>
+      </div>
+
+      <!-- Stats strip -->
+      <div class="stats-strip">
+        <div class="sstrip-item">
+          <span class="sstrip-num"><%= total %></span>
+          <span class="sstrip-label">
+            <%= search ? 'Results Found' : 'Total Students' %>
+          </span>
+        </div>
+        <% if (search) { %>
+          <div class="sstrip-item">
+            <span class="sstrip-num"><%= search %></span>
+            <span class="sstrip-label">Search Query</span>
+          </div>
+        <% } %>
+      </div>
+
+      <!-- Table -->
+      <div class="table-wrap">
+        <% if (students.length === 0) { %>
+          <div class="empty-state">
+            <div class="empty-icon">👥</div>
+            <% if (search) { %>
+              <p>No students found for "<strong><%= search %></strong>"</p>
+              <a href="/students" class="btn-back" style="margin-top:12px">Clear Search</a>
+            <% } else { %>
+              <p>No students added yet.</p>
+              <a href="/students/add" class="btn-add" style="margin-top:12px">Add First Student</a>
+            <% } %>
+          </div>
+        <% } else { %>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Form ID</th>
+                <th>Certificate ID</th>
+                <th>Student Name</th>
+                <th>Father Name</th>
+                <th>Course Name</th>
+                <th>Percentage</th>
+                <th>Grade</th>
+                <th>Issue Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% students.forEach((s, i) => { %>
+                <tr class="table-row">
+                  <td class="td-num"><%= ((page - 1) * 15) + i + 1 %></td>
+                  <td><span class="badge badge-form"><%= s.form_id %></span></td>
+                  <td><span class="badge badge-cert"><%= s.certificate_id %></span></td>
+                  <td class="td-name"><%= s.student_name %></td>
+                  <td class="td-phone"><%= s.phone %></td>
+                  <td class="td-course"><%= s.course_name %></td>
+                  <td class="td-pct">
+                    <div class="pct-bar-wrap">
+                      <div class="pct-bar" style="width:<%= Math.min(s.percentage,100) %>%"></div>
+                    </div>
+                    <span class="pct-val"><%= s.percentage %>%</span>
+                  </td>
+                  <td>
+                    <span class="grade-badge grade-<%= s.grade.replace('+','plus') %>">
+                      <%= s.grade %>
+                    </span>
+                  </td>
+                  <td class="td-date">
+                    <%= new Date(s.issue_date).toLocaleDateString('en-IN', {day:'2-digit',month:'short',year:'numeric'}) %>
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        <% } %>
+      </div>
+
+      <!-- Pagination -->
+      <% if (totalPages > 1) { %>
+        <div class="pagination">
+          <% if (page > 1) { %>
+            <a href="/students?page=<%= page-1 %>&search=<%= encodeURIComponent(search) %>" class="pg-btn">← Prev</a>
+          <% } %>
+
+          <% for (let p = Math.max(1, page-2); p <= Math.min(totalPages, page+2); p++) { %>
+            <a href="/students?page=<%= p %>&search=<%= encodeURIComponent(search) %>"
+               class="pg-btn <%= p === page ? 'active' : '' %>"><%= p %></a>
+          <% } %>
+
+          <% if (page < totalPages) { %>
+            <a href="/students?page=<%= page+1 %>&search=<%= encodeURIComponent(search) %>" class="pg-btn">Next →</a>
+          <% } %>
+
+          <span class="pg-info">Page <%= page %> of <%= totalPages %></span>
+        </div>
+      <% } %>
+
+    </div><!-- /page-body -->
+  </main>
+
+  <script>
+    function toggleSidebar() {
+      document.querySelector('.sidebar').classList.toggle('open');
+    }
+  </script>
+</body>
+</html>

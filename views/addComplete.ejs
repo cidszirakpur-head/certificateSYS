@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Add Complete Student — CIDS SCR</title>
+  <link rel="stylesheet" href="/css/dashboard.css"/>
+  <link rel="stylesheet" href="/css/addComplete.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <div class="sidebar-brand">
+        <div class="brand-logo">SCR</div>
+        <span class="brand-sub">Portal</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="/students" class="nav-btn">
+        <span class="nav-icon">👥</span><span>Complete Students</span>
+      </a>
+      <a href="/students/add" class="nav-btn active">
+        <span class="nav-icon">➕</span><span>Add Complete</span>
+      </a>
+      <a href="/certificate" class="nav-btn">
+        <span class="nav-icon">📥</span><span>Download Certificate</span>
+      </a>
+      <a href="#" class="nav-btn">
+        <span class="nav-icon">✅</span><span>Verification</span>
+      </a>
+      <a href="#" class="nav-btn">
+        <span class="nav-icon">✏️</span><span>Edit Branch</span>
+      </a>
+    </nav>
+    <div class="sidebar-bottom">
+      <a href="/logout" class="btn-logout">
+        <span class="nav-icon">🔒</span><span>LOGOUT</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main-content">
+
+    <header class="top-bar">
+      <div class="topbar-left">
+        <button class="hamburger" onclick="toggleSidebar()">☰</button>
+        <h2 class="page-title">Add Complete Student</h2>
+      </div>
+      <div class="topbar-right">
+        <div class="user-pill">
+          <span class="user-dot"></span>
+          <span><%= branch.branch_name %></span>
+        </div>
+      </div>
+    </header>
+
+    <div class="page-body">
+
+      <% if (error) { %>
+        <div class="form-alert alert-error">⚠ <%= error %></div>
+      <% } %>
+
+      <!-- Auto-generated IDs display -->
+      <div class="id-banner">
+        <div class="id-chip">
+          <span class="id-label">Form ID</span>
+          <span class="id-val"><%= formId %></span>
+        </div>
+        <div class="id-sep">→</div>
+        <div class="id-chip">
+          <span class="id-label">Certificate ID</span>
+          <span class="id-val"><%= certId %></span>
+        </div>
+        <span class="id-note">Auto-generated · Read only</span>
+      </div>
+
+      <form action="/students/add" method="POST" id="addForm">
+
+        <!-- Hidden IDs -->
+        <input type="hidden" name="form_id"        value="<%= formId %>"/>
+        <input type="hidden" name="certificate_id" value="<%= certId %>"/>
+
+        <!-- ─── STUDENT INFORMATION ─── -->
+        <div class="form-section">
+          <div class="section-title">
+            <span class="section-num">01</span>
+            <span>Student Information</span>
+          </div>
+
+          <div class="form-grid">
+            <div class="field-group">
+              <label>Student Name <span class="req">*</span></label>
+              <input type="text" name="student_name" placeholder="Full name" required/>
+            </div>
+            <div class="field-group">
+              <label>Father Name <span class="req">*</span></label>
+              <input type="text" name="phone" placeholder="Father name" required/>
+            </div>
+            <div class="field-group">
+              <label>Gender <span class="req">*</span></label>
+              <select name="gender" required>
+                <option value="" disabled selected>Select gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label>Date of Birth</label>
+              <input type="date" name="dob"/>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── COURSE INFORMATION ─── -->
+        <div class="form-section">
+          <div class="section-title">
+            <span class="section-num">02</span>
+            <span>Course Information</span>
+          </div>
+
+          <div class="form-grid">
+            <div class="field-group full-col">
+              <label>Course Name <span class="req">*</span></label>
+              <select name="course_name">
+                <option value="e.g. Diploma in Computer Applications">e.g. Diploma in Computer Applications</option>
+                <option value="Diploma Course in Accounts & Graphics">Diploma Course in Accounts & Graphics</option>
+                <option value="Advance Diploma Course in Accounts & Designing">Advance Diploma Course in Accounts & Designing</option>
+                <option value="Basic Computer Course">Basic Computer Course</option>
+                <option value="Certified Course in Finacial Accounting">Certified Course in Finacial Accounting</option>
+                <option value="Certified Course in Data Structure & Algorithm">Certified Course in Data Structure & Algorithm</option>
+                <option value="Certified Course in Data Analytics">Certified Course in Data Analytics</option>
+                <option value="Diploma Course in Web Development">Diploma Course in Web Development</option>
+                <option value="Diploma Course in Web Designing">Diploma Course in Web Designing</option>
+                <option value="Advance Diploma Course in Full Stack Development">Advance Diploma Course in Full Stack Development</option>
+                <option value="Certified Course in Python & A.I.">Certified Course in Python & A.I.</option>
+                <option value="Advance Diploma in Software Development">Advance Diploma in Software Development</option>
+                <option value="Certified Course in A.I.">Certified Course in A.I.</option>
+                <option value="Certified Course in U.I. & U.X.">Certified Course in U.I. & U.X.</option>
+                <option value="Diploma in Video Editing">Diploma in Video Editing</option>
+                <option value="Diploma in Graphic Designing">Diploma in Graphic Designing</option>
+                <option value="Certified Course in Programming Languages">Certified Course in Programming Languages</option>
+                <option value="Certified Course in Digital Marketing">Certified Course in Digital Marekting</option>
+                <option value="Certified Course in AutoCAD">Certified Course in AutoCAD</option>
+                <option value="Certified Course in Advance Excel">Certified Course in Advance Excel</option>
+                <option value="Certified Course in Digital Skills">Certified Course in Digital Skills</option>
+                <option value="Advance Diploma in Digital Marketing">Advance Diploma in Digital Marketing</option>
+
+            </select>
+              <!-- <input type="text" name="course_name" placeholder="e.g. Diploma in Computer Applications" required/> -->
+            </div>
+            <div class="field-group">
+              <label>Course Start Date</label>
+              <input type="date" name="start_date"/>
+            </div>
+            <div class="field-group">
+              <label>Course End Date</label>
+              <input type="date" name="end_date"/>
+            </div>
+            <div class="field-group">
+              <label>Course Hours</label>
+              <input type="text" name="course_hours" placeholder="e.g. 360 Hours"/>
+            </div>
+            <div class="field-group">
+              <label>Training Mode</label>
+              <select name="training_mode">
+                <option value="" disabled selected>Select mode</option>
+                <option value="Online">Online</option>
+                <option value="Offline">Offline</option>
+                <option value="Hybrid">Hybrid</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label>Issue Date <span class="req">*</span></label>
+              <input type="date" name="issue_date" required/>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── SUBJECTS ─── -->
+        <div class="form-section">
+          <div class="section-title">
+            <span class="section-num">03</span>
+            <span>Subjects &amp; Marks</span>
+            <div class="section-title-right">
+              <span class="marks-note">Max: 50 Theory + 50 Practical per subject</span>
+            </div>
+          </div>
+
+          <!-- Subject table header -->
+          <div class="subj-header">
+            <div class="sh-cell sh-name">Subject Name</div>
+            <div class="sh-cell sh-theory">Theory Marks <small>(max 50)</small></div>
+            <div class="sh-cell sh-prac">Practical Marks <small>(max 50)</small></div>
+            <div class="sh-cell sh-total">Total</div>
+            <div class="sh-cell sh-del"></div>
+          </div>
+
+          <div id="subjectRows">
+            <!-- Default first row -->
+            <div class="subject-row" data-row="0">
+              <div class="sr-cell sr-name">
+                <input type="text" name="subject_name" placeholder="e.g. MS Word" required/>
+              </div>
+              <div class="sr-cell sr-theory">
+                <input type="number" name="theory_marks" placeholder="0" min="0" max="50" step="0.5"
+                       class="marks-input" oninput="calcRowTotal(this)" required/>
+              </div>
+              <div class="sr-cell sr-prac">
+                <input type="number" name="practical_marks" placeholder="0" min="0" max="50" step="0.5"
+                       class="marks-input" oninput="calcRowTotal(this)" required/>
+              </div>
+              <div class="sr-cell sr-total">
+                <span class="row-total" id="rowTotal0">—</span>
+              </div>
+              <div class="sr-cell sr-del">
+                <button type="button" class="btn-del-row" onclick="removeRow(this)" title="Remove">✕</button>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="btn-add-subject" onclick="addSubjectRow()">
+            <span>+</span> Add Subject
+          </button>
+
+          <!-- Live percentage preview -->
+          <div class="pct-preview" id="pctPreview">
+            <div class="pct-preview-inner">
+              <div class="pct-prev-item">
+                <span class="ppv-label">Total Obtained</span>
+                <span class="ppv-val" id="prevObtained">—</span>
+              </div>
+              <div class="pct-prev-item">
+                <span class="ppv-label">Total Maximum</span>
+                <span class="ppv-val" id="prevMax">—</span>
+              </div>
+              <div class="pct-prev-item">
+                <span class="ppv-label">Percentage</span>
+                <span class="ppv-val ppv-pct" id="prevPct">—</span>
+              </div>
+              <div class="pct-prev-item">
+                <span class="ppv-label">Grade</span>
+                <span class="ppv-val ppv-grade" id="prevGrade">—</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── SUBMIT ─── -->
+        <div class="form-actions">
+          <a href="/students" class="btn-cancel">← Cancel</a>
+          <button type="submit" class="btn-submit">
+            <span>💾 Save Student Record</span>
+          </button>
+        </div>
+
+      </form>
+    </div><!-- /page-body -->
+  </main>
+
+  <script>
+    let rowCount = 1;
+
+    function addSubjectRow() {
+      const idx = rowCount++;
+      const container = document.getElementById('subjectRows');
+      const div = document.createElement('div');
+      div.className = 'subject-row';
+      div.dataset.row = idx;
+      div.innerHTML = `
+        <div class="sr-cell sr-name">
+          <input type="text" name="subject_name" placeholder="Subject name" required/>
+        </div>
+        <div class="sr-cell sr-theory">
+          <input type="number" name="theory_marks" placeholder="0" min="0" max="50" step="0.5"
+                 class="marks-input" oninput="calcRowTotal(this)" required/>
+        </div>
+        <div class="sr-cell sr-prac">
+          <input type="number" name="practical_marks" placeholder="0" min="0" max="50" step="0.5"
+                 class="marks-input" oninput="calcRowTotal(this)" required/>
+        </div>
+        <div class="sr-cell sr-total">
+          <span class="row-total" id="rowTotal${idx}">—</span>
+        </div>
+        <div class="sr-cell sr-del">
+          <button type="button" class="btn-del-row" onclick="removeRow(this)" title="Remove">✕</button>
+        </div>
+      `;
+      container.appendChild(div);
+      div.querySelector('input[name="subject_name"]').focus();
+      // animate in
+      div.style.opacity = '0';
+      div.style.transform = 'translateY(-8px)';
+      requestAnimationFrame(() => {
+        div.style.transition = 'all 0.25s ease';
+        div.style.opacity = '1';
+        div.style.transform = 'translateY(0)';
+      });
+    }
+
+    function removeRow(btn) {
+      const rows = document.querySelectorAll('.subject-row');
+      if (rows.length === 1) {
+        btn.closest('.subject-row').querySelectorAll('input[type="number"]').forEach(i => i.value = '');
+        btn.closest('.subject-row').querySelector('input[type="text"]').value = '';
+        updatePreview();
+        return;
+      }
+      const row = btn.closest('.subject-row');
+      row.style.transition = 'all 0.2s ease';
+      row.style.opacity = '0';
+      row.style.transform = 'translateX(20px)';
+      setTimeout(() => { row.remove(); updatePreview(); }, 200);
+    }
+
+    function calcRowTotal(input) {
+      const row = input.closest('.subject-row');
+      const th  = parseFloat(row.querySelector('input[name="theory_marks"]').value) || 0;
+      const pr  = parseFloat(row.querySelector('input[name="practical_marks"]').value) || 0;
+      const tot = th + pr;
+      const idx = row.dataset.row;
+      const totalEl = document.getElementById('rowTotal' + idx) || row.querySelector('.row-total');
+      if (totalEl) totalEl.textContent = tot.toFixed(1);
+      updatePreview();
+    }
+
+    function updatePreview() {
+      const rows = document.querySelectorAll('.subject-row');
+      let obtained = 0, max = 0, valid = false;
+      rows.forEach(row => {
+        const th = parseFloat(row.querySelector('input[name="theory_marks"]').value) || 0;
+        const pr = parseFloat(row.querySelector('input[name="practical_marks"]').value) || 0;
+        const name = row.querySelector('input[name="subject_name"]').value.trim();
+        if (name && (th > 0 || pr > 0)) {
+          obtained += th + pr;
+          max += 100;
+          valid = true;
+        }
+      });
+      const preview = document.getElementById('pctPreview');
+      if (!valid) { preview.classList.remove('visible'); return; }
+      preview.classList.add('visible');
+      const pct = max > 0 ? ((obtained / max) * 100) : 0;
+      document.getElementById('prevObtained').textContent = obtained.toFixed(1);
+      document.getElementById('prevMax').textContent = max;
+      document.getElementById('prevPct').textContent = pct.toFixed(2) + '%';
+      const grade = calcGrade(pct);
+      const gradeEl = document.getElementById('prevGrade');
+      gradeEl.textContent = grade;
+      gradeEl.className = 'ppv-val ppv-grade grade-color-' + grade.replace('+','plus');
+    }
+
+    function calcGrade(pct) {
+      if (pct >= 90) return 'A+';
+      if (pct >= 80) return 'A';
+      if (pct >= 70) return 'B+';
+      if (pct >= 60) return 'B';
+      if (pct >= 50) return 'C';
+      return 'F';
+    }
+
+    function toggleSidebar() {
+      document.querySelector('.sidebar').classList.toggle('open');
+    }
+
+    // Set today as default issue date
+    const issueDate = document.querySelector('input[name="issue_date"]');
+    if (issueDate && !issueDate.value) {
+      issueDate.value = new Date().toISOString().split('T')[0];
+    }
+  </script>
+</body>
+</html>

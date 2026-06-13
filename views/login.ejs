@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SCR Login — CIDS</title>
+  <link rel="stylesheet" href="/css/login.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="bg-overlay"></div>
+  <div class="particles" id="particles"></div>
+
+  <div class="login-wrapper">
+    <div class="login-card">
+
+      <div class="card-glow"></div>
+
+      <div class="institute-header">
+        <div class="logo-ring">
+          <img src="/images/logo.png" width="70%" alt="CIDS Logo">
+          <!-- <div class="logo-inner">
+            
+            <span class="logo-letter">C</span>
+            <span class="logo-dot"></span>
+            <span class="logo-letter">I</span>
+            <span class="logo-dot"></span>
+            <span class="logo-letter">D</span>
+            <span class="logo-dot"></span>
+            <span class="logo-letter">S</span> 
+          </div> -->
+        </div>
+        <h1 class="institute-name">CHANDIGARH INSTITUTE<br><span>OF DIGITAL SKILL</span></h1>
+        <div class="divider">
+          <span class="divider-line"></span>
+          <span class="divider-text">SCR PORTAL</span>
+          <span class="divider-line"></span>
+        </div>
+      </div>
+
+      <% if (error) { %>
+        <div class="alert alert-error">
+          <span class="alert-icon">⚠</span>
+          <%= error %>
+        </div>
+      <% } %>
+      <% if (success) { %>
+        <div class="alert alert-success">
+          <span class="alert-icon">✓</span>
+          <%= success %>
+        </div>
+      <% } %>
+
+      <form action="/login" method="POST" class="login-form" autocomplete="off">
+
+        <div class="field-group">
+          <label for="email">Email Address</label>
+          <div class="input-wrap">
+            <span class="input-icon">✉</span>
+            <input type="email" id="email" name="email" placeholder="branch@cids.edu.in" required />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="password">Password</label>
+          <div class="input-wrap">
+            <span class="input-icon">⬤</span>
+            <input type="password" id="password" name="password" placeholder="Enter your password" required />
+            <button type="button" class="toggle-pw" onclick="togglePw()">◎</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-login">
+          <span>LOGIN TO PORTAL</span>
+          <span class="btn-arrow">→</span>
+        </button>
+      </form>
+
+      <div class="login-links">
+        <!-- <a href="#" class="link-small">Forgot password?</a>
+        <span class="link-sep">|</span> -->
+        <a href="/register" class="link-highlight">New Branch? Register →</a>
+      </div>
+
+      <div class="card-footer">
+        <p>Student Certification Report System &copy; 2026</p>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    function togglePw() {
+      const pw = document.getElementById('password');
+      pw.type = pw.type === 'password' ? 'text' : 'password';
+    }
+
+    // Particle background
+    const container = document.getElementById('particles');
+    for (let i = 0; i < 40; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.style.cssText = `
+        left:${Math.random()*100}%;
+        top:${Math.random()*100}%;
+        width:${2+Math.random()*4}px;
+        height:${2+Math.random()*4}px;
+        animation-delay:${Math.random()*8}s;
+        animation-duration:${6+Math.random()*10}s;
+        opacity:${0.1+Math.random()*0.4};
+      `;
+      container.appendChild(p);
+    }
+  </script>
+</body>
+</html>

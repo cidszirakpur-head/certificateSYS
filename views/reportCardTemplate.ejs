@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Report Card</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 210mm;
+      height: 297mm;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .rc-page {
+      width: 210mm;
+      min-height: 297mm;
+      position: relative;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    /* ── Decorative borders ── */
+    .rc-border-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6mm;
+      background: linear-gradient(90deg, #7b0000, #c0392b, #e67e22, #c0392b, #7b0000);
+    }
+
+    .rc-border-bottom {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 6mm;
+      background: linear-gradient(90deg, #7b0000, #c0392b, #e67e22, #c0392b, #7b0000);
+    }
+
+    .rc-border-left {
+      position: absolute;
+      top: 6mm;
+      bottom: 6mm;
+      left: 0;
+      width: 4mm;
+      background: linear-gradient(180deg, #7b0000, #c0392b, #e67e22, #c0392b, #7b0000);
+    }
+
+    .rc-border-right {
+      position: absolute;
+      top: 6mm;
+      bottom: 6mm;
+      right: 0;
+      width: 4mm;
+      background: linear-gradient(180deg, #7b0000, #c0392b, #e67e22, #c0392b, #7b0000);
+    }
+
+    .rc-content {
+      position: absolute;
+      top: 8mm;
+      bottom: 8mm;
+      left: 6mm;
+      right: 6mm;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Header ── */
+    .rc-header {
+      display: flex;
+      align-items: center;
+      
+      gap: 4mm;
+      padding-bottom: 3mm;
+      border-bottom: 2px solid #c0392b;
+    }
+
+    .rc-logo {
+      width: 18mm;
+      height: 18mm;
+      border-radius: 50%;
+      margin-left: 65mm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .rc-logo-t {
+      font-family: 'Playfair Display', serif;
+      font-size: 11pt;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .rc-inst {
+      flex: 1;
+    }
+
+    .rc-inst-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 13pt;
+      font-weight: 900;
+      color: #7b0000;
+      line-height: 1.2;
+    }
+
+    .rc-inst-sub {
+      font-size: 6.5pt;
+      color: #888;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 0.5mm;
+    }
+
+    .rc-inst-branch {
+      font-size: 15pt;
+      font-weight: 600;
+      color: #c0392b;
+      margin-top: 1mm;
+    }
+
+    .rc-qr img {
+      width: 18mm;
+      height: 18mm;
+      border: 1px solid #ddd;
+      border-radius: 1mm;
+      display: block;
+    }
+
+    /* Page title */
+    .rc-title {
+      text-align: center;
+      padding: 2.5mm 0 2mm;
+      border-bottom: 1px solid #f0c8a0;
+    }
+
+    .rc-title h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 16pt;
+      font-weight: 900;
+      color: #c0392b;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .rc-title p {
+      font-size: 7pt;
+      color: #888;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 0.5mm;
+    }
+
+    /* ── Student info ── */
+    .rc-info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5mm 4mm;
+      padding: 3mm 0 2mm;
+      border-bottom: 1px solid #f0c8a0;
+    }
+
+    .rci-item {
+      display: flex;
+      align-items: baseline;
+      gap: 2mm;
+    }
+
+    .rci-label {
+      font-size: 6.5pt;
+      font-weight: 600;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      min-width: 22mm;
+      flex-shrink: 0;
+    }
+
+    .rci-val {
+      font-size: 8pt;
+      font-weight: 600;
+      color: #1a1a2e;
+    }
+
+    .rci-val.highlight {
+      color: #c0392b;
+      font-size: 9pt;
+    }
+
+    /* IDs row */
+    .rc-ids-row {
+      display: flex;
+      gap: 4mm;
+      padding: 1.5mm 0;
+      border-bottom: 1px solid #f0c8a0;
+    }
+
+    .rcid-chip {
+      display: flex;
+      align-items: center;
+      gap: 2mm;
+      background: rgba(192, 57, 43, 0.07);
+      border: 1px solid rgba(192, 57, 43, 0.2);
+      border-radius: 2mm;
+      padding: 1mm 3mm;
+    }
+
+    .rcid-label {
+      font-size: 6pt;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .rcid-val {
+      font-size: 8pt;
+      font-weight: 700;
+      color: #7b0000;
+    }
+
+    /* ── Subject table ── */
+    .rc-table-section {
+      flex: 1;
+      padding-top: 3mm;
+    }
+
+    .rcts-title {
+      font-size: 8pt;
+      font-weight: 700;
+      color: #1a1a2e;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 2mm;
+    }
+
+    table.rc-subjects {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8pt;
+    }
+
+    .rc-subjects thead tr {
+      background: linear-gradient(90deg, #7b0000, #c0392b);
+      color: #fff;
+    }
+
+    .rc-subjects th {
+      padding: 2mm 3mm;
+      text-align: left;
+      font-size: 7pt;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .rc-subjects th:last-child,
+    .rc-subjects th:nth-child(2),
+    .rc-subjects th:nth-child(3) {
+      text-align: center;
+    }
+
+    .rc-subjects tbody tr {
+      border-bottom: 0.5px solid #f0e0d0;
+    }
+
+    .rc-subjects tbody tr:nth-child(even) {
+      background: rgba(192, 57, 43, 0.03);
+    }
+
+    .rc-subjects td {
+      padding: 2mm 3mm;
+      color: #1a1a2e;
+    }
+
+    .rc-subjects td:nth-child(2),
+    .rc-subjects td:nth-child(3),
+    .rc-subjects td:nth-child(4) {
+      text-align: center;
+    }
+
+    .rc-subjects td:nth-child(4) {
+      font-weight: 700;
+      color: #c0392b;
+    }
+
+    .rc-subjects td:first-child {
+      font-weight: 500;
+    }
+
+    /* Totals row */
+    .rc-subjects tfoot tr {
+      background: rgba(192, 57, 43, 0.08);
+      border-top: 1.5px solid #c0392b;
+    }
+
+    .rc-subjects tfoot td {
+      padding: 2mm 3mm;
+      font-weight: 700;
+      color: #7b0000;
+    }
+
+    .rc-subjects tfoot td:nth-child(2),
+    .rc-subjects tfoot td:nth-child(3),
+    .rc-subjects tfoot td:nth-child(4) {
+      text-align: center;
+      color: #7b0000;
+    }
+
+    /* ── Result summary ── */
+    .rc-result-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4mm;
+      margin-top: 3mm;
+      padding: 3mm 5mm;
+      background: linear-gradient(135deg, rgba(123, 0, 0, 0.06), rgba(192, 57, 43, 0.08));
+      border: 1px solid rgba(192, 57, 43, 0.2);
+      border-radius: 2mm;
+    }
+
+    .rrb-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5mm;
+    }
+
+    .rrb-label {
+      font-size: 6pt;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 600;
+    }
+
+    .rrb-val {
+      font-family: 'Playfair Display', serif;
+      font-size: 15pt;
+      font-weight: 900;
+      color: #c0392b;
+      line-height: 1;
+    }
+
+    .rrb-val.large {
+      font-size: 18pt;
+    }
+
+    /* ── Footer ── */
+    .rc-footer {
+      display: flex;
+      align-items: flex-end;
+     /* justify-content: space-between;*/
+      padding-top: 3mm;
+      border-top: 1px solid #f0c8a0;
+      margin-top: 3mm;
+    }
+
+    .rcf-signature-box {
+      position: relative;
+      width: 220px;
+      height: 150px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .rcf-signature-img {
+      position: absolute;
+      width: 110px;
+      opacity: 0.85;
+      z-index: 1;
+    }
+
+    .rcf-signature-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+    }
+
+    .rcf-sign-title {
+      font-size: 14px;
+      font-family: "Times New Roman", serif;
+      color: #163c8c;
+      font-weight: 500;
+      line-height: 1.1;
+    }
+
+    .rcf-sign-name {
+      font-size: 14px;
+      font-family: "Times New Roman", serif;
+      color: #163c8c;
+      font-weight: bold;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+    .rcf-sign-role {
+      font-size: 20px;
+      font-family: "Times New Roman", serif;
+      color: #163c8c;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    .rcf-line {
+      width: 35mm;
+      height: 0.5px;
+      background: #c0392b;
+    }
+
+    .rcf-label {
+      font-size: 6pt;
+      color: #888;
+    }
+
+    .rcf-name {
+      font-size: 7.5pt;
+      font-weight: 600;
+      color: #1a1a2e;
+    }
+
+    .rcf-seal {
+      width: 40mm;
+      height: 40mm;
+      border-radius: 50%;
+      border: 1.5px dashed #c0392b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 7pt;
+      font-weight: 700;
+      color: #c0392b;
+      text-align: center;
+      line-height: 1.3;
+      margin-left: 18mm;
+    }
+
+    
+    .rcf-grade {
+      width: 65mm;
+      height: 40mm;
+      border: 1.5px dashed #c0392b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 7pt;
+      font-weight: 700;
+      color: #c0392b;
+      text-align: center;
+      margin-left: 18mm;
+      line-height: 1.3;
+    }
+
+    .rc-strip {
+      position: absolute;
+      bottom: 6.5mm;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 5.5pt;
+      color: #bbb;
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="rc-page">
+
+    <div class="rc-border-top"></div>
+    <div class="rc-border-bottom"></div>
+    <div class="rc-border-left"></div>
+    <div class="rc-border-right"></div>
+
+    <div class="rc-content">
+
+      <!-- Header 682x394 -->
+      <div class="rc-header">
+        <div class="rc-logo"><img src="http://localhost:3000/images/logo.png" width="120%" alt="CIDS Logo"></div>
+        <div class="rc-inst">
+          <img src="http://localhost:3000/images/name.png" width="45%" alt="CIDS Logo">
+          <div class="rc-inst-branch">
+            <%= branch_name %>
+          </div>
+        </div>
+      </div>
+
+      <!-- Title -->
+      <div class="rc-title">
+        <h2>Academic Report Card</h2>
+        <p>Detailed marks statement &amp; performance summary</p>
+      </div>
+
+      <!-- IDs -->
+      <div class="rc-ids-row">
+        <div class="rcid-chip">
+          <span class="rcid-label">Form ID</span>
+          <span class="rcid-val">
+            <%= form_id %>
+          </span>
+        </div>
+        <div class="rcid-chip">
+          <span class="rcid-label">Certificate ID</span>
+          <span class="rcid-val">
+            <%= certificate_id %>
+          </span>
+        </div>
+        <div class="rcid-chip">
+          <span class="rcid-label">Issue Date</span>
+          <span class="rcid-val">
+            <%= issue_date %>
+          </span>
+        </div>
+      </div>
+
+      <!-- Student Info -->
+      <div class="rc-info-grid">
+        <div class="rci-item">
+          <span class="rci-label">Student</span>
+          <span class="rci-val highlight">
+            <%= student_name %>
+          </span>
+        </div>
+        <div class="rci-item">
+          <span class="rci-label">Course</span>
+          <span class="rci-val">
+            <%= course_name %>
+          </span>
+        </div>
+        <div class="rci-item">
+          <span class="rci-label">Father</span>
+          <span class="rci-val">
+            <%= phone %>
+          </span>
+        </div>
+        <div class="rci-item">
+          <span class="rci-label">Gender</span>
+          <span class="rci-val">
+            <%= gender %>
+          </span>
+        </div>
+        <div class="rci-item">
+          <span class="rci-label">Date of Birth</span>
+          <span class="rci-val">
+            <%= dob %>
+          </span>
+        </div>
+        <div class="rci-item">
+          <span class="rci-label">Training Mode</span>
+          <span class="rci-val">
+            <%= training_mode %>
+          </span>
+        </div>
+        <div class="rci-item">
+          <span class="rci-label">Start Date</span>
+          <span class="rci-val">
+            <%= start_date %>
+          </span>
+        </div>
+        <div class="rci-item">
+          <span class="rci-label">End Date</span>
+          <span class="rci-val">
+            <%= end_date %>
+          </span>
+        </div>
+        <div class="rci-item">
+          <span class="rci-label">Course Hours</span>
+          <span class="rci-val">
+            <%= course_hours %>
+          </span>
+        </div>
+        <div class="rci-item">
+          <span class="rci-label">Director</span>
+          <span class="rci-val">
+            <%= director_name %>
+          </span>
+        </div>
+      </div>
+
+      <!-- Subjects Table -->
+      <div class="rc-table-section">
+        <div class="rcts-title">Subject-wise Performance</div>
+        <table class="rc-subjects">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Subject Name</th>
+              <th>Theory Marks</th>
+              <th>Practical Marks</th>
+              <th>Total Marks</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% subjects.forEach((s, i)=> { %>
+              <tr>
+                <td>
+                  <%= i + 1 %>
+                </td>
+                <td>
+                  <%= s.subject_name %>
+                </td>
+                <td>
+                  <%= s.theory_marks %> / 50
+                </td>
+                <td>
+                  <%= s.practical_marks %> / 50
+                </td>
+                <td>
+                  <%= s.total_marks %> / 100
+                </td>
+              </tr>
+              <% }) %>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="2">Total</td>
+              <td>
+                <%= subjects.reduce((a,s)=>a+parseFloat(s.theory_marks),0).toFixed(1) %>
+                  / <%= subjects.length * 50 %>
+              </td>
+              <td>
+                <%= subjects.reduce((a,s)=>a+parseFloat(s.practical_marks),0).toFixed(1) %>
+                  / <%= subjects.length * 50 %>
+              </td>
+              <td>
+                <%= subjects.reduce((a,s)=>a+parseFloat(s.total_marks),0).toFixed(1) %>
+                  / <%= subjects.length * 100 %>
+              </td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <!-- Result Summary -->
+      <div class="rc-result-bar">
+        <div class="rrb-item">
+          <span class="rrb-label">Subjects</span>
+          <span class="rrb-val">
+            <%= subjects.length %>
+          </span>
+        </div>
+        <div class="rrb-item">
+          <span class="rrb-label">Marks Obtained</span>
+          <span class="rrb-val">
+            <%= subjects.reduce((a,s)=>a+parseFloat(s.total_marks),0).toFixed(1) %>
+          </span>
+        </div>
+        <div class="rrb-item">
+          <span class="rrb-label">Max Marks</span>
+          <span class="rrb-val">
+            <%= subjects.length * 100 %>
+          </span>
+        </div>
+        <div class="rrb-item">
+          <span class="rrb-label">Percentage</span>
+          <span class="rrb-val large">
+            <%= percentage %>%
+          </span>
+        </div>
+        <div class="rrb-item">
+          <span class="rrb-label">Grade</span>
+          <span class="rrb-val large">
+            <%= grade %>
+          </span>
+        </div>
+        <div class="rrb-item">
+          <span class="rrb-label">Result</span>
+          <span class="rrb-val" style="font-size:11pt; color:<%= grade==='F' ? '#c0392b':'#27ae60' %>">
+            <%= grade==='F' ? 'FAIL' : 'PASS' %>
+          </span>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="rc-footer">
+
+        <div class="rcf-signature-box">
+
+          <img src="http://localhost:3000/images/tick.png" alt="Digital Signature" class="rcf-signature-img">
+
+          <div class="rcf-signature-content">
+            <div class="rcf-sign-title">
+              Digital Signed By
+            </div>
+
+            <div class="rcf-sign-name">
+              <%= director_name.toUpperCase() %>
+            </div>
+
+            <div class="rcf-sign-role">
+              DIRECTOR
+            </div>
+          </div>
+
+        </div>
+
+        <img src="http://localhost:3000/images/ISO.png" alt="Digital Signature" class="rcf-seal">
+        <!-- <div class="rcf-seal">CIDS<br>OFFICIAL<br>SEAL</div> -->
+        <img src="http://localhost:3000/images/Grade.png" alt="Digital Signature" class="rcf-grade">
+      </div>
+
+    </div><!-- /rc-content -->
+
+    <div class="rc-strip">
+      <%= certificate_id %> &nbsp;·&nbsp; <%= form_id %> &nbsp;·&nbsp; Scan QR to verify authenticity
+    </div>
+
+  </div>
+</body>
+
+</html>
